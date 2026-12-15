@@ -1,0 +1,68 @@
+{% extends 'base.html'%}
+
+{% block body %}
+
+        <div class = 'container'>
+            <h1 align="left" style="color: gold">COMUNIDADE IMPRESSIONADORA<br><br></h1>
+            <h2 align="left">ESPAÇO PARA AQUELA TROCA DE EXPERIÊNCIAS MAROTA<hr><br><br></h2>
+
+            
+       
+                {% for post in lista_posts %}
+                    {% set foto_perfil = url_for('static', filename='fotos_perfil/' ~ post.autor.foto_perfil) %}
+                    {% set data_sp = hora_sp(post.data_criacao) %}
+                    {% set data_formatada = data_sp.strftime('%d/%m/%Y %H:%M') %}
+                    <div class="row  mt-4 pd-3 cor_fundo border">
+                        <div class="col col-2">
+                            <div class="row">
+                                {% if post.autor.id == current_user.id %}
+                                    <a href="{{url_for('perfil')}}"><img src="{{ foto_perfil }}" class="rounded mini_foto_perfil"></a> 
+                                {% else %}
+                                    <img src="{{ foto_perfil }}" class="rounded mini_foto_perfil"> 
+                                {% endif %}
+                                <h5 style="color: black" align="center">{{post.autor.username}}</h5>
+                                <br>
+                             </div>
+                            <div class="row"> 
+                                {% set lista_cursos = post.autor.cursos.split(';') %}
+                                {% if "Não informado" not in lista_cursos %}
+                                
+                                    {% for curso in lista_cursos %}
+                                        <button type="button" class="btn btn-{{curso_cores(curso)}}" disabled>{{ curso }}</button><br>
+                                    {% endfor %}
+                                {% else %} 
+                                    <button type="button" class="btn btn-dark" disabled>Não informado</button><br>  
+                                {% endif %}
+                            </div>
+                            
+                        </div> 
+
+                        <div class="col col-9">
+                            {% if post.autor.id == current_user.id %}    
+                                <a style="text-decoration: none" href="{{url_for('exibir_post', post_id=post.id)}}"><h3 style="color: dodgerblue; font-size: 35px">{{post.titulo}}</h3></a>
+                                <br><br>                   
+                            {% else %}
+                                <h3 style="color: dodgerblue; font-size: 35px">{{post.titulo}}</h3>
+                                <br><br> 
+                            {% endif %}
+                            <h5 class="texto-quebra">{{post.corpo}}</h5>
+                            
+                        </div> 
+                        <div class="col col-1 mr-4"> 
+                             <small class="text-muted"><em>{{ data_formatada }}</em></small>
+                        </div>  
+                  
+                    </div>
+                {% endfor%}
+            
+        </div>
+{% block botao_criar_post %}
+<div class="button mt-2 d-flex flex-row align-items-center justify-content-center"> <a class="nav-link"  aria-current="page" href="{{url_for('cria_post')}}"> <button align="center" class="btn btn-sm btn-outline-primary ">Criar Post</button></a></div>{% endblock %}  
+
+  
+{% block cria_post %}
+
+{% endblock %}  
+
+
+{% endblock %}

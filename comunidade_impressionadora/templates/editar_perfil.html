@@ -1,0 +1,94 @@
+{% extends 'perfil.html'%}
+{% block botao_editar_perfil %}
+{% endblock %}
+
+<br><br>
+
+{% block form_editar_perfil %}
+
+<div class = 'container'>
+        
+        <hr>
+
+        <div class="row">
+            <div class="col">
+                <form method = "POST" action="" class = "border p-4 mt-2" enctype="multipart/form-data">
+                    {{ form_editar_perfil.csrf_token }}
+                    <legend>Editar Perfil</legend>
+                    <fieldset>
+                        <div class='form-group'>
+                            {{ form_editar_perfil.username.label(class='form-control-label form-control-lg') }}
+                            {% if form_editar_perfil.username.errors %}
+                                {{ form_editar_perfil.username(class='form-control is-invalid') }}
+                                    
+                                <div class='invalid-feedback'>
+                                {% for erro in form_editar_perfil.username.errors %}
+                                        {{erro}}
+                                    {% endfor %}
+                                </div>    
+                            {% else%}
+                                {{ form_editar_perfil.username(class='form-control') }}
+                            {% endif %}
+                            
+                            {{ form_editar_perfil.email.label(class='form-control-label form-control-lg') }}
+                            {% if form_editar_perfil.email.errors %}
+                                {{ form_editar_perfil.email(class='form-control is-invalid') }}
+                                    
+                                <div class='invalid-feedback'>
+                                {% for erro in form_editar_perfil.email.errors %}
+                                        {{erro}}
+                                    {% endfor %}
+                                </div>    
+                            {% else%}
+                                {{ form_editar_perfil.email(class='form-control') }}
+                            {% endif %}
+                            
+                            
+                            
+                            
+                            
+                            
+                            {{ form_editar_perfil.foto_perfil.label(class='form-control-label form-control-lg') }}
+                            {% if form_editar_perfil.foto_perfil.errors %}
+                                {{ form_editar_perfil.foto_perfil(class='form-control is-invalid') }}
+                                    
+                                
+                                {% for erro in form_editar_perfil.foto_perfil.errors %}
+                                        <span class='text-danger'>{{erro}}</span><br>    
+
+                                    {% endfor %}
+                            {% else%}
+                                {{ form_editar_perfil.foto_perfil(class='form-control-file') }}
+                            {% endif %}
+                            
+                            
+                        </div>
+                        <hr>
+                        <p>Cursos</p>
+                           {% for campo in form_editar_perfil %}
+                            {% if 'curso_' in campo.name %}
+                                <div class='form-group'>
+                                
+                                    <div class="form-check d-flex align-items-center">
+                                        {{ campo(class='form-check-input') }}
+                                        {{ campo.label(class='form-control-label form-control-lg ') }} 
+                                       
+                                    </div>
+                                    
+                                </div>
+                            {% endif %}
+                            {% endfor %}  
+                    </fieldset>   
+                {{ form_editar_perfil.botao_submit_editar_perfil(class='btn btn-primary mt-2')}} 
+                </form>
+            </div>
+        </div>
+</div>
+                
+
+
+
+
+{% endblock %}
+
+

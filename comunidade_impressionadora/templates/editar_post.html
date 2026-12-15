@@ -1,0 +1,45 @@
+{% extends 'post.html'%}
+{% block botoes %}
+{% endblock  %}
+
+{% block editar_post %}
+
+<div class = 'container'>
+    
+    </div>
+    <h1 align="center">EDITE SEU POST</h1>
+    <form method = "POST" action="" class = "border p-4 mt-2">
+                    {{ form_post.csrf_token }}
+
+                    <fieldset>
+                        <div class='form-group'>
+                            {{ form_post.titulo.label(class='form-control-label form-control-lg') }}
+                            {{ form_post.titulo(class='form-control', style="width: 300px;") }}
+                          
+                                </div>    
+                            
+
+                            
+                     
+                        <div class='form-group'>
+                            <div class='form-group'>
+                            {{ form_post.corpo.label(class='form-control-label form-control-lg') }}
+                            {{ form_post.corpo(class='form-control', style="width: 1300px")}}
+
+                          
+                                </div>  
+                    </fieldset>
+
+                
+
+                {{ form_post.botao_submit_criarpost(class='btn btn-success mt-2', value=texto_botao)}}        
+                </form>
+
+
+
+
+
+
+
+
+{% endblock %}

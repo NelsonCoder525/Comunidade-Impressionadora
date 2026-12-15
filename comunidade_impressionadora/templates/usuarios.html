@@ -1,0 +1,59 @@
+{% extends 'base.html'%}
+
+{% block body %}
+
+        <div class = 'container'>
+            <h1>Usuários<br><br></h1>
+
+            <h2>
+                
+                {% for usuario in lista_usuarios %}
+                <div class="row">
+                    {% set lista_cursos = usuario.cursos.split(';') %}
+                    <div class="col">
+                        
+                        <p><strong>{{usuario.username}}</strong></p>
+                        {% if usuario.contar_posts() == 1 %}
+                            <p class="fst-italic fs-6 text-muted"><small>{{usuario.contar_posts()}} post</small></p>
+                        {% else %}
+                            <p class="fst-italic fs-6 text-muted"><small>{{usuario.contar_posts()}} posts</small></p>
+
+                        {% endif %}
+                        Cursos:<br>
+                        
+
+                        {% if "Não informado" not in lista_cursos %}
+                            
+                            {% for curso in lista_cursos %}
+                                <button type="button" class="btn btn-{{curso_cores(curso)}}" disabled>{{ curso }}</button>
+                            {% endfor %}
+                        {% else %} 
+                             <button type="button" class="btn btn-dark" disabled>Não informado</button>  
+                        {% endif %}
+                       
+                    </div> 
+                    <div class="col">
+                        {% if usuario.id == current_user.id %}
+                            {% set foto_perfil = url_for('static', filename='fotos_perfil/{}'.format(usuario.foto_perfil)) %}
+                            <a href="{{url_for('perfil')}}"><img src="{{foto_perfil}}" class="rounded" width=200 align="right"></a>
+                        {%else%}
+                            {% set foto_perfil = url_for('static', filename='fotos_perfil/{}'.format(usuario.foto_perfil)) %}
+                            <img src="{{foto_perfil}}" class="rounded" width=200 align="right">
+                        {%endif%}
+                    </div> 
+                       
+                </div>
+                 <br>
+                
+                {% endfor %}
+            
+            </h2>
+        </div>
+<div class="row mt-5">
+    
+</div>
+
+{% endblock %}
+
+
+

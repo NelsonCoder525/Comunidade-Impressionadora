@@ -25,7 +25,7 @@ login_manager.login_message_category = 'alert-info'
 
 from comunidade_impressionadora.models import Usuario
 from comunidade_impressionadora import app, database
-engine = sqlalchemy.create_engine('SQLALCHEMY_DATABASE_URI')
+engine = sqlalchemy.create_engine(app.config['SQLALCHEMY_DATABASE_URI'])
 inspector = sqlalchemy.inspect(engine)
 
 if not inspector.has_table("usuario"):

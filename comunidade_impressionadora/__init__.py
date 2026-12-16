@@ -30,7 +30,7 @@ inspector = sqlalchemy.inspect(engine)
 
 if not inspector.has_table("usuario"):
     with app.app_context():
-        database.drop_all()
+        #database.drop_all()
         database.create_all()
         print("Base de Dados criada")
 else:

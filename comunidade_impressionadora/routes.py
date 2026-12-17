@@ -40,7 +40,15 @@ with app.app_context():
     # def qtde_posts(usuario):
     #     return len(usuario.posts)
 
+    def url_foto(nome):
+        if not nome:
+            return url_for('static', filename='fotos_perfil/default.jpg')
+        if nome.startswith('http'):
+            return nome
+        return url_for('static', filename=f'fotos_perfil/{nome}')
 
+        app.jinja_env.globals['url_foto'] = url_foto
+    
     def salvar_imagem(imagem):
             #adicionar o código no nome da imagem
             codigo = secrets.token_hex(8)
@@ -114,8 +122,7 @@ with app.app_context():
         
 
         
-        foto_perfil = url_for('static', filename=f'/fotos_perfil/{current_user.foto_perfil}')
-        return render_template('usuarios.html', lista_usuarios = lista_usuarios, foto_perfil = foto_perfil, curso_cores=curso_cores, print=print)
+        return render_template('usuarios.html', lista_usuarios = lista_usuarios, url_foto = url_foto, curso_cores=curso_cores, print=print)
         
     @app.route('/login', methods=["GET","POST"])
     def login():
@@ -176,7 +183,7 @@ with app.app_context():
             quantidade_cursos = 0
             lista_de_cursos = []
             
-        foto_perfil = url_for('static', filename=f'/fotos_perfil/{current_user.foto_perfil}')
+        foto_perfil = url_foto(current_user.foto_perfil)
         
         
             
@@ -202,7 +209,7 @@ with app.app_context():
                     quantidade_cursos = len(lista_cursos)
         
         form_editar_perfil = Form_Editar_Perfil()
-        foto_perfil = url_for('static', filename=f'fotos_perfil/{current_user.foto_perfil}')
+        foto_perfil = url_foto(current_user.foto_perfil)
         lista_de_cursos = []
         if form_editar_perfil.validate_on_submit() and 'botao_submit_editar_perfil' in request.form:
             

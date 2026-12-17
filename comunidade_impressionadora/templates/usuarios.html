@@ -33,11 +33,13 @@
                        
                     </div> 
                     <div class="col">
+                        {% set foto_perfil = url_foto(usuario.foto_perfil) %}
+                        
                         {% if usuario.id == current_user.id %}
-                            {% set foto_perfil = url_for('static', filename='fotos_perfil/{}'.format(usuario.foto_perfil)) %}
+                            
                             <a href="{{url_for('perfil')}}"><img src="{{foto_perfil}}" class="rounded" width=200 align="right"></a>
                         {%else%}
-                            {% set foto_perfil = url_for('static', filename='fotos_perfil/{}'.format(usuario.foto_perfil)) %}
+                           
                             <img src="{{foto_perfil}}" class="rounded" width=200 align="right">
                         {%endif%}
                     </div> 

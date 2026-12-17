@@ -9,7 +9,7 @@ import sqlalchemy
 app = Flask(__name__)
 
 
-app.config['SECRET_KEY'] = '17ca03cf17de84e148ed97a41f61b392'
+app.config['SECRET_KEY'] = os.getenv("SECRET_KEY", "17ca03cf17de84e148ed97a41f61b392")
 
 if os.getenv("DATABASE_URL"):
     app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv("DATABASE_URL")

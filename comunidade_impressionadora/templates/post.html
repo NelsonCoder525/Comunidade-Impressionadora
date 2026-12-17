@@ -2,7 +2,7 @@
 
 {% block body %}
     <div class = 'container'>
-                    {% set foto_perfil = url_for('static', filename='fotos_perfil/' ~ post.autor.foto_perfil) %}
+                    {% set foto_perfil = url_foto(post.autor.foto_perfil) %}
                     {% set data_sp = hora_sp(post.data_criacao) %}
                     {% set data_formatada = data_sp.strftime('%d/%m/%Y %H:%M') %}
                     <div class="row  mt-4 pd-3 cor_fundo border">

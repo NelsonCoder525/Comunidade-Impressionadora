@@ -278,7 +278,7 @@ with app.app_context():
         if post.autor.id == current_user.id:
                   
                
-            return render_template('post.html', post=post, hora_sp=hora_sp, curso_cores=curso_cores)
+            return render_template('post.html', post=post, hora_sp=hora_sp, curso_cores=curso_cores, url_foto = url_foto)
         else:
             return redirect(url_for('home'))
     

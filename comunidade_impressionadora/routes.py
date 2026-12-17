@@ -10,6 +10,15 @@ from PIL import Image
 from datetime import timezone
 from zoneinfo import ZoneInfo
 from wtforms import StringField, PasswordField, SubmitField, BooleanField, TextAreaField
+import io
+
+
+USA_SUPABASE = bool(os.getenv("SUPABASE_URL"))
+BUCKET = "fotos_perfil"
+
+if USA_SUPABASE:
+    from supabase import create_client
+    supabase = create_client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_KEY"])
 
 lista_posts = []
 
@@ -44,8 +53,22 @@ with app.app_context():
             imagem_reduzida = Image.open(imagem)
             imagem_reduzida.thumbnail(tamanho)
             
+            formato = imagem_reduzida.format or "PNG"
+    
             
             #salvar a imagem
+            
+            
+            if USA_SUPABASE:
+                buffer = io.BytesIO()
+                imagem_reduzida.save(buffer, format=formato)
+                supabase.storage.from_(BUCKET).upload(
+                    path=nome_arquivo,
+                    file=buffer.getvalue(),
+                    file_options={"content-type": imagem.mimetype or "image/png"},
+                )
+                return supabase.storage.from_(BUCKET).get_public_url(nome_arquivo)
+                    
             imagem_reduzida.save(caminho_completo)
             return nome_arquivo
             

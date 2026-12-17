@@ -266,7 +266,7 @@ with app.app_context():
         lista_posts = Post.query.order_by(Post.id.desc())
         
         
-        return render_template('home.html', lista_posts=lista_posts, hora_sp=hora_sp, curso_cores=curso_cores)
+        return render_template('home.html', lista_posts=lista_posts, hora_sp=hora_sp, curso_cores=curso_cores, url_foto = url_foto)
     
     
     

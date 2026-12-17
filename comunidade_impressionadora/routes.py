@@ -47,7 +47,9 @@ with app.app_context():
             return nome
         return url_for('static', filename=f'fotos_perfil/{nome}')
 
-        app.jinja_env.globals['url_foto'] = url_foto
+    @app.context_processor
+    def injeta_url_foto():
+        return dict(url_foto=url_foto)
     
     def salvar_imagem(imagem):
             #adicionar o código no nome da imagem
